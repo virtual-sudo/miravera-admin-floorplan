@@ -1,0 +1,31 @@
+# Netlify Configuration for Interactive Floor Plan
+
+[build]
+  # Static SPA deploy — only the Vite client build is needed on Netlify
+  command = "npm run build:client"
+  publish = "dist"
+
+[build.environment]
+  # Tailwind CSS v4 (@tailwindcss/oxide) and Vite 6 require Node >= 20
+  NODE_VERSION = "20"
+
+# Redirect all requests to index.html for client-side routing
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+# Environment variables - set these in Netlify UI
+# GEMINI_API_KEY - Required for Gemini AI API calls
+# APP_URL - The URL where the app is hosted (Netlify provides this)
+
+# Dev server configuration
+[dev]
+  command = "npm run dev"
+  port = 3000
+  publish = "dist"
+
+# Functions configuration (if using Netlify Functions)
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"

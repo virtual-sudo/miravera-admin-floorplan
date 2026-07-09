@@ -1,0 +1,8 @@
+{
+  "name": "Interactive Floor Plan (Admin side)",
+  "description": "An interactive architectural floor plan viewer to explore, click, and manage commercial units, rent state, space metrics, and layouts.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
